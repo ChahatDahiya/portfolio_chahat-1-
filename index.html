@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CHAHAT — Technology, Ideas & Impact</title>
+    <title>CHAHAT — Technology, Ideas &amp; Impact</title>
     <meta
       name="description"
-      content="Interactive 3D portfolio of Chahat — B.Tech Computer Science & Artificial Intelligence student at Rishihood University. A Technologist. A Builder. A Thinker. A Speaker."
+      content="Interactive 3D portfolio of Chahat — B.Tech Computer Science &amp; Artificial Intelligence student at Rishihood University. A Technologist. A Builder. A Thinker. A Speaker."
     />
     <meta name="theme-color" content="#050B18" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,21 +15,1156 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <!--
-      NOTE: This is the Vite entry HTML file.
-      To preview live, run `npm run dev` and open http://localhost:5173/
-      To build a portable static bundle, run `npm run build` (outputs to dist/index.html).
-      Edit your content, photo path, and links in src/data/portfolio.js.
-    -->
+    <link rel="stylesheet" href="styles.css" />
   </head>
-  <body class="bg-[#050B18] text-[#F5F8FF] antialiased selection:bg-[#2979FF]/40 selection:text-white">
-    <a
-      href="#home"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#2979FF] focus:text-[#F5F8FF] focus:font-medium"
-    >
-      Skip to main content
-    </a>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+  <body>
+    <a href="#home" class="skip-link">Skip to main content</a>
+
+    <div id="app" class="app-wrapper">
+      <!-- =================================================================
+           BLUE NUCLEAR SUN LOADING EXPERIENCE
+           ================================================================= -->
+      <div
+        id="blue-sun-loader"
+        class="loader-overlay"
+        role="status"
+        aria-live="polite"
+        aria-label="Initialising experience"
+      >
+        <div class="loader-radial-glow" aria-hidden="true"></div>
+        <div class="loader-star-grain" aria-hidden="true"></div>
+
+        <div class="loader-sun-stage" aria-hidden="true">
+          <!-- Radiating energy waves -->
+          <div class="sun-wave sun-wave-1"></div>
+          <div class="sun-wave sun-wave-2"></div>
+          <div class="sun-wave sun-wave-3"></div>
+
+          <!-- Orbiting rings -->
+          <div class="orbit-ring orbit-ring-inner orbit-cw">
+            <span class="orbit-dot orbit-dot-top"></span>
+            <span class="orbit-dot orbit-dot-bottom"></span>
+          </div>
+
+          <div class="orbit-ring orbit-ring-outer orbit-ccw">
+            <span class="orbit-dot orbit-dot-right"></span>
+            <span class="orbit-dot orbit-dot-left"></span>
+          </div>
+
+          <!-- Tilted orbital ellipse SVG -->
+          <svg viewBox="0 0 240 240" class="loader-ellipse-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="sunRingGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#2979FF" stop-opacity="0.1" />
+                <stop offset="50%" stop-color="#76C7FF" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#2979FF" stop-opacity="0.1" />
+              </linearGradient>
+              <linearGradient id="sunRingGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#76C7FF" stop-opacity="0.05" />
+                <stop offset="50%" stop-color="#2979FF" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#F5F8FF" stop-opacity="0.2" />
+              </linearGradient>
+            </defs>
+            <ellipse
+              cx="120"
+              cy="120"
+              rx="96"
+              ry="34"
+              fill="none"
+              stroke="url(#sunRingGrad1)"
+              stroke-width="0.9"
+              transform="rotate(-24 120 120)"
+            />
+            <ellipse
+              cx="120"
+              cy="120"
+              rx="88"
+              ry="28"
+              fill="none"
+              stroke="url(#sunRingGrad2)"
+              stroke-width="0.75"
+              transform="rotate(34 120 120)"
+            />
+          </svg>
+
+          <!-- Inward fission particles (populated by script.js) -->
+          <div id="loader-particles" class="loader-particles"></div>
+
+          <!-- Outer plasma corona & primary glowing core -->
+          <div class="sun-corona sun-core-animate"></div>
+          <div class="sun-core sun-core-animate"></div>
+        </div>
+
+        <div class="loader-status">
+          <p class="loader-label">Initialising Experience...</p>
+          <div class="loader-track">
+            <div id="loader-bar" class="loader-bar" style="width: 18%"></div>
+          </div>
+          <span id="loader-pct" class="loader-pct">18%</span>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           LIVE 3D UNIVERSE BACKGROUND (+ GRACEFUL FALLBACK)
+           ================================================================= -->
+      <div id="universe-container" class="universe-layer" aria-hidden="true">
+        <canvas id="universe-canvas" class="universe-canvas"></canvas>
+        <div class="cinema-vignette vignette-layer"></div>
+      </div>
+
+      <!-- Projected 3D Opportunity Graph source labels (behind cards, clickable in open space) -->
+      <div id="graph-labels-layer" class="graph-labels-layer">
+        <a
+          href="https://www.linkedin.com/in/chahatdahiya21"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="graph-node-label"
+          data-node="LinkedIn"
+        >
+          <span class="dot-sm"></span>LinkedIn
+        </a>
+        <a
+          href="mailto:official.chahat21@gmail.com"
+          class="graph-node-label"
+          data-node="Gmail"
+        >
+          <span class="dot-sm"></span>Gmail
+        </a>
+        <a
+          href="https://github.com/ChahatDahiya"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="graph-node-label"
+          data-node="GitHub"
+        >
+          <span class="dot-sm"></span>GitHub
+        </a>
+      </div>
+
+      <div id="cosmic-fallback" class="cosmic-fallback cosmic-fallback-bg" aria-hidden="true" hidden>
+        <div class="fallback-orb"></div>
+        <svg class="fallback-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="fallbackLine" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#76C7FF" stop-opacity="0" />
+              <stop offset="50%" stop-color="#2979FF" stop-opacity="0.6" />
+              <stop offset="100%" stop-color="#76C7FF" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <circle cx="600" cy="360" r="190" fill="none" stroke="url(#fallbackLine)" stroke-width="1" />
+          <circle cx="600" cy="360" r="280" fill="none" stroke="url(#fallbackLine)" stroke-width="0.6" stroke-dasharray="6 10" />
+          <line x1="120" y1="680" x2="1080" y2="120" stroke="url(#fallbackLine)" stroke-width="0.6" />
+        </svg>
+      </div>
+
+      <!-- =================================================================
+           FLOATING GLASS NAVIGATION & EXPLORATION CHROME
+           ================================================================= -->
+      <div class="top-progress-track" aria-hidden="true">
+        <div id="progress-bar-fill" class="top-progress-fill" style="width: 0%"></div>
+      </div>
+
+      <header class="site-header">
+        <nav aria-label="Primary navigation" class="glass-nav navbar-pill">
+          <button type="button" class="brand-btn" data-nav="home">
+            <span class="brand-dot-wrap" aria-hidden="true">
+              <span class="brand-dot-ping"></span>
+              <span class="brand-dot-core"></span>
+            </span>
+            <span class="brand-name">CHAHAT</span>
+          </button>
+
+          <ul class="nav-links-desktop" id="desktop-nav-list">
+            <li class="nav-active-pill" id="nav-active-pill" aria-hidden="true"></li>
+            <li><button type="button" class="nav-link is-active" data-nav="home">Home</button></li>
+            <li><button type="button" class="nav-link" data-nav="about">About</button></li>
+            <li><button type="button" class="nav-link" data-nav="projects">Projects</button></li>
+            <li><button type="button" class="nav-link" data-nav="experience">Experience</button></li>
+            <li><button type="button" class="nav-link" data-nav="mun">MUN</button></li>
+            <li><button type="button" class="nav-link" data-nav="achievements">Achievements</button></li>
+            <li><button type="button" class="nav-link" data-nav="skills">Skills</button></li>
+            <li><button type="button" class="nav-link" data-nav="contact">Contact</button></li>
+          </ul>
+
+          <div class="nav-right">
+            <span id="nav-progress-pct" class="nav-progress-pct">00%</span>
+            <button
+              type="button"
+              id="mobile-menu-btn"
+              class="mobile-menu-btn"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-drawer"
+            >
+              <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12"></line>
+                <line x1="4" x2="20" y1="6" y2="6"></line>
+                <line x1="4" x2="20" y1="18" y2="18"></line>
+              </svg>
+              <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <!-- Mobile Glass Drawer -->
+      <div id="mobile-drawer" class="mobile-drawer glass-panel" aria-hidden="true">
+        <ul class="mobile-drawer-grid">
+          <li>
+            <button type="button" class="mobile-nav-link is-active" data-nav="home">
+              <span class="mobile-nav-idx">00</span><span>Home</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="mobile-nav-link" data-nav="about">
+              <span class="mobile-nav-idx">01</span><span>About</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="mobile-nav-link" data-nav="projects">
+              <span class="mobile-nav-idx">02</span><span>Projects</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="mobile-nav-link" data-nav="experience">
+              <span class="mobile-nav-idx">03</span><span>Experience</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="mobile-nav-link" data-nav="mun">
+              <span class="mobile-nav-idx">04</span><span>MUN</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="mobile-nav-link" data-nav="achievements">
+              <span class="mobile-nav-idx">05</span><span>Achievements</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="mobile-nav-link" data-nav="skills">
+              <span class="mobile-nav-idx">06</span><span>Skills</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="mobile-nav-link" data-nav="contact">
+              <span class="mobile-nav-idx">07</span><span>Contact</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Side Exploration Depth Dots (Desktop) -->
+      <aside aria-label="Exploration progress" class="depth-dots">
+        <button type="button" class="depth-dot-btn is-active" data-nav="home" title="Home" aria-label="Jump to Home">
+          <span class="depth-dot"></span>
+          <span class="depth-tooltip">Home</span>
+        </button>
+        <button type="button" class="depth-dot-btn" data-nav="about" title="About" aria-label="Jump to About">
+          <span class="depth-dot"></span>
+          <span class="depth-tooltip">About</span>
+        </button>
+        <button type="button" class="depth-dot-btn" data-nav="projects" title="Projects" aria-label="Jump to Projects">
+          <span class="depth-dot"></span>
+          <span class="depth-tooltip">Projects</span>
+        </button>
+        <button type="button" class="depth-dot-btn" data-nav="experience" title="Experience" aria-label="Jump to Experience">
+          <span class="depth-dot"></span>
+          <span class="depth-tooltip">Experience</span>
+        </button>
+        <button type="button" class="depth-dot-btn" data-nav="mun" title="MUN" aria-label="Jump to MUN">
+          <span class="depth-dot"></span>
+          <span class="depth-tooltip">MUN</span>
+        </button>
+        <button type="button" class="depth-dot-btn" data-nav="achievements" title="Achievements" aria-label="Jump to Achievements">
+          <span class="depth-dot"></span>
+          <span class="depth-tooltip">Achievements</span>
+        </button>
+        <button type="button" class="depth-dot-btn" data-nav="skills" title="Skills" aria-label="Jump to Skills">
+          <span class="depth-dot"></span>
+          <span class="depth-tooltip">Skills</span>
+        </button>
+        <button type="button" class="depth-dot-btn" data-nav="contact" title="Contact" aria-label="Jump to Contact">
+          <span class="depth-dot"></span>
+          <span class="depth-tooltip">Contact</span>
+        </button>
+      </aside>
+
+      <!-- Return to Top Floating Button -->
+      <button
+        type="button"
+        id="back-to-top"
+        class="back-to-top glass-nav"
+        data-nav="home"
+        aria-label="Return to top"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m5 12 7-7 7 7"></path>
+          <path d="M12 19V5"></path>
+        </svg>
+      </button>
+
+      <!-- =================================================================
+           SCROLL-DRIVEN DIMENSIONAL SECTIONS
+           ================================================================= -->
+      <main class="main-content">
+        <!-- A. HERO — ENTER MY WORLD -->
+        <section id="home" class="section section-hero">
+          <div class="container">
+            <div class="hero-content" id="hero-content">
+              <div class="hero-badge glass-pill">
+                <span class="dot-glow"></span>
+                <span class="hero-badge-text">First-Year B.Tech · Rishihood University</span>
+              </div>
+
+              <h1 class="hero-title text-gradient-silver">CHAHAT</h1>
+
+              <p class="hero-tagline">
+                Building at the intersection of Technology, Ideas &amp; Impact.
+              </p>
+
+              <div class="hero-meta">
+                <p>Computer Science &amp; Artificial Intelligence Student</p>
+                <p class="hero-institution">Rishihood University</p>
+              </div>
+
+              <div class="hero-pillars">
+                <span class="pillar-chip">Technologist</span>
+                <span class="pillar-chip">Builder</span>
+                <span class="pillar-chip">Thinker</span>
+                <span class="pillar-chip">Speaker</span>
+              </div>
+
+              <div class="hero-actions">
+                <button type="button" class="btn-primary-electric hero-btn" data-nav="about">
+                  <span>Explore My World</span>
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </button>
+                <button type="button" class="btn-secondary-glass hero-btn" data-nav="projects">
+                  View My Work
+                </button>
+              </div>
+
+              <div class="hero-socials">
+                <a
+                  href="https://github.com/ChahatDahiya"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="quick-link glass-pill"
+                >
+                  <svg class="icon-blue" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/chahatdahiya21"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="quick-link glass-pill"
+                >
+                  <svg class="icon-blue" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect width="4" height="12" x="2" y="9"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+                <a href="mailto:official.chahat21@gmail.com" class="quick-link glass-pill">
+                  <svg class="icon-blue" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                  <span>official.chahat21@gmail.com</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="scroll-indicator"
+            data-nav="about"
+            aria-label="Scroll to About section"
+          >
+            <span class="scroll-indicator-label">Scroll to Enter</span>
+            <span class="scroll-indicator-track">
+              <span class="scroll-indicator-line scroll-line-animate"></span>
+            </span>
+          </button>
+        </section>
+
+        <!-- B. ABOUT — MORE THAN A DEGREE -->
+        <section id="about" class="section section-standard">
+          <div class="container about-grid">
+            <div class="about-portrait-col reveal">
+              <div class="portrait-group">
+                <div class="portrait-glow" aria-hidden="true"></div>
+                <div class="portrait-frame glass-panel">
+                  <span class="corner corner-tl" aria-hidden="true"></span>
+                  <span class="corner corner-tr" aria-hidden="true"></span>
+                  <span class="corner corner-bl" aria-hidden="true"></span>
+                  <span class="corner corner-br" aria-hidden="true"></span>
+
+                  <div class="portrait-media">
+                    <img
+                      src="./images/chahat-portrait.jpg"
+                      alt="Portrait of Chahat"
+                      class="portrait-img"
+                    />
+                    <div class="portrait-overlay" aria-hidden="true"></div>
+                    <div class="portrait-caption">
+                      <div>
+                        <p class="portrait-name">CHAHAT</p>
+                        <p class="portrait-school">Rishihood University</p>
+                      </div>
+                      <span class="portrait-tag glass-pill">CS &amp; AI</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-narrative-col reveal reveal-delay-100">
+              <div class="about-card glass-panel edge-glow-hover">
+                <p class="section-kicker kicker-gap">01 · About</p>
+                <h2 class="section-title text-gradient-silver">More Than A Degree</h2>
+
+                <div class="about-body">
+                  <p>
+                    I am a Computer Science and Artificial Intelligence student interested in
+                    building meaningful technology, exploring new ideas, and solving problems.
+                  </p>
+                  <p>
+                    I enjoy working at the intersection of technology, innovation, leadership, and
+                    communication. Whether exploring an idea, developing a product, leading a team,
+                    or representing a country in a debate, I enjoy understanding different
+                    perspectives and turning ideas into meaningful action.
+                  </p>
+                </div>
+
+                <div class="about-footer">
+                  <p class="about-identity">A Technologist. A Builder. A Thinker. A Speaker.</p>
+                  <span class="about-year">First-Year B.Tech</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- C. PROJECTS — IDEAS INTO REALITY -->
+        <section id="projects" class="section section-projects">
+          <div class="container">
+            <div class="projects-header reveal">
+              <p class="section-kicker kicker-gap">02 · Innovation Lab</p>
+              <h2 class="section-title-lg text-gradient-silver">Ideas Into Reality</h2>
+              <p class="projects-intro">
+                Two connected product explorations positioned inside the 3D innovation lab — hover
+                or select either project to bring its 3D environment into focus.
+              </p>
+            </div>
+
+            <div class="projects-list">
+              <!-- Project 01: NUDGE AI -->
+              <article class="project-row reveal" data-project-row="nudge-ai">
+                <div class="project-col-left">
+                  <div class="project-card glass-panel is-active" data-project="nudge-ai">
+                    <div class="project-card-top">
+                      <div class="project-brand">
+                        <span class="icon-box">
+                          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="16" y="16" width="6" height="6" rx="1"></rect>
+                            <rect x="2" y="16" width="6" height="6" rx="1"></rect>
+                            <rect x="9" y="2" width="6" height="6" rx="1"></rect>
+                            <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path>
+                            <path d="M12 12V8"></path>
+                          </svg>
+                        </span>
+                        <div>
+                          <span class="project-num">PROJECT 01</span>
+                          <h3 class="project-name">NUDGE AI</h3>
+                        </div>
+                      </div>
+                      <span class="project-usp glass-pill">The Opportunity Graph</span>
+                    </div>
+
+                    <p class="project-category">AI | Opportunity Intelligence | Product Building</p>
+                    <p class="project-summary">
+                      An AI-powered opportunity intelligence platform connecting information across
+                      digital sources to help users discover relevant opportunities.
+                    </p>
+
+                    <div class="project-sources">
+                      <a
+                        href="https://www.linkedin.com/in/chahatdahiya21"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="source-pill source-pill-link"
+                      >
+                        <span class="dot-sm"></span>
+                        <span>LinkedIn</span>
+                        <svg class="icon-blue" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M15 3h6v6"></path>
+                          <path d="M10 14 21 3"></path>
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        </svg>
+                      </a>
+                      <a
+                        href="mailto:official.chahat21@gmail.com"
+                        class="source-pill source-pill-link"
+                      >
+                        <span class="dot-sm"></span>
+                        <span>Gmail</span>
+                        <svg class="icon-blue" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M15 3h6v6"></path>
+                          <path d="M10 14 21 3"></path>
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        </svg>
+                      </a>
+                      <a
+                        href="https://github.com/ChahatDahiya"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="source-pill source-pill-link"
+                      >
+                        <span class="dot-sm"></span>
+                        <span>GitHub</span>
+                        <svg class="icon-blue" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M15 3h6v6"></path>
+                          <path d="M10 14 21 3"></path>
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        </svg>
+                      </a>
+                    </div>
+
+                    <div class="project-details">
+                      <div>
+                        <h4 class="detail-heading">Problem</h4>
+                        <p class="detail-text">
+                          Valuable opportunities are scattered across separate platforms, creating
+                          information fragmentation that makes it difficult to notice what actually
+                          matters.
+                        </p>
+                      </div>
+                      <div>
+                        <h4 class="detail-heading">Solution</h4>
+                        <p class="detail-text">
+                          Connects LinkedIn, Gmail, and GitHub into a unified Opportunity Graph that
+                          links user context and incoming information with relevant opportunities.
+                        </p>
+                      </div>
+                      <div>
+                        <h4 class="detail-heading">User Value</h4>
+                        <p class="detail-text">
+                          Makes opportunity discovery contextual and coherent instead of requiring
+                          manual tracking across disconnected feeds and inboxes.
+                        </p>
+                      </div>
+                      <div>
+                        <h4 class="detail-heading">Contribution</h4>
+                        <p class="detail-text">
+                          Product concept and Opportunity Graph framing focused on connecting user
+                          context with fragmented opportunity sources.
+                        </p>
+                      </div>
+                    </div>
+
+                    <p class="project-note">
+                      Explore connected profiles via the hyperlinks above.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Project 02: MARGSYNC -->
+              <article class="project-row reveal" data-project-row="margsync">
+                <div class="project-col-right">
+                  <div class="project-card glass-panel" data-project="margsync">
+                    <div class="project-card-top">
+                      <div class="project-brand">
+                        <span class="icon-box">
+                          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="6" cy="19" r="3"></circle>
+                            <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path>
+                            <circle cx="18" cy="5" r="3"></circle>
+                          </svg>
+                        </span>
+                        <div>
+                          <span class="project-num">PROJECT 02</span>
+                          <h3 class="project-name">MARGSYNC</h3>
+                        </div>
+                      </div>
+                      <span class="project-usp glass-pill">Connected Urban Mobility</span>
+                    </div>
+
+                    <p class="project-category">Mobility | Public Transportation | Problem Solving</p>
+                    <p class="project-summary">
+                      A public transportation assistance platform designed to make urban mobility
+                      more accessible.
+                    </p>
+
+                    <div class="project-sources">
+                      <span class="source-pill">
+                        <span class="dot-sm"></span>Routes
+                      </span>
+                      <span class="source-pill">
+                        <span class="dot-sm"></span>Bus &amp; Traffic Info
+                      </span>
+                      <span class="source-pill">
+                        <span class="dot-sm"></span>Disruption Reports
+                      </span>
+                    </div>
+
+                    <div class="project-details">
+                      <div>
+                        <h4 class="detail-heading">Problem</h4>
+                        <p class="detail-text">
+                          Navigating public transport — especially in unfamiliar cities — is
+                          challenging when bus details, traffic updates, and service disruptions
+                          are hard to access.
+                        </p>
+                      </div>
+                      <div>
+                        <h4 class="detail-heading">Solution</h4>
+                        <p class="detail-text">
+                          Brings together bus and traffic information, helps riders find suitable
+                          buses and routes, and supports community reporting of accidents, delays,
+                          and service disruptions.
+                        </p>
+                      </div>
+                      <div>
+                        <h4 class="detail-heading">User Value</h4>
+                        <p class="detail-text">
+                          Gives commuters clearer route visibility and more reliable situational
+                          awareness when travelling across urban transit networks.
+                        </p>
+                      </div>
+                      <div>
+                        <h4 class="detail-heading">Contribution</h4>
+                        <p class="detail-text">
+                          Problem definition and solution design centred on accessible transit
+                          information and rider disruption reporting.
+                        </p>
+                      </div>
+                    </div>
+
+                    <p class="project-note">
+                      Confirmed tech stack &amp; live demo links can be added here once finalised.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- D. EXPERIENCE & LEADERSHIP -->
+        <section id="experience" class="section section-standard">
+          <div class="container">
+            <div class="section-header-center reveal">
+              <p class="section-kicker kicker-gap">03 · Experience &amp; Leadership</p>
+              <h2 class="section-title-lg text-gradient-silver">Leading With Ownership</h2>
+            </div>
+
+            <div class="experience-grid">
+              <div class="experience-spine" aria-hidden="true"></div>
+
+              <div class="experience-card glass-panel edge-glow-hover reveal">
+                <div class="exp-top">
+                  <span class="exp-tag glass-pill">Media &amp; Brand Strategy</span>
+                  <span class="exp-num">01</span>
+                </div>
+                <h3 class="exp-org">GLOBAL YOUTH SUMMIT</h3>
+                <p class="exp-role">Media Strategy Lead</p>
+                <ul class="exp-list">
+                  <li>
+                    <span class="exp-bullet" aria-hidden="true"></span>
+                    <span>Media strategy and promotional planning.</span>
+                  </li>
+                  <li>
+                    <span class="exp-bullet" aria-hidden="true"></span>
+                    <span>Social media communication and content strategy.</span>
+                  </li>
+                  <li>
+                    <span class="exp-bullet" aria-hidden="true"></span>
+                    <span>Promotional creatives and communication materials.</span>
+                  </li>
+                  <li>
+                    <span class="exp-bullet" aria-hidden="true"></span>
+                    <span>Campaign planning, audience engagement, and event promotion.</span>
+                  </li>
+                  <li>
+                    <span class="exp-bullet" aria-hidden="true"></span>
+                    <span>Brand consistency and digital presence.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="experience-card experience-card-offset glass-panel edge-glow-hover reveal reveal-delay-120">
+                <div class="exp-top">
+                  <span class="exp-tag glass-pill">Event Execution &amp; Leadership</span>
+                  <span class="exp-num">02</span>
+                </div>
+                <h3 class="exp-org">ILLUMINATE IIT BOMBAY × IGNITRONS</h3>
+                <p class="exp-role">Student Coordinator, Rishihood University</p>
+                <ul class="exp-list">
+                  <li>
+                    <span class="exp-bullet" aria-hidden="true"></span>
+                    <span>Coordinated a six-hour workshop in collaboration with IIT Bombay.</span>
+                  </li>
+                  <li>
+                    <span class="exp-bullet" aria-hidden="true"></span>
+                    <span>Supported event planning, participant coordination, and on-ground execution.</span>
+                  </li>
+                  <li>
+                    <span class="exp-bullet" aria-hidden="true"></span>
+                    <span>Anchored alongside another student coordinator.</span>
+                  </li>
+                  <li>
+                    <span class="exp-bullet" aria-hidden="true"></span>
+                    <span>Worked with Professor Durgamohan Musunurri and the organising team.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- E. MUN CHRONICLES -->
+        <section id="mun" class="section section-standard">
+          <div class="container">
+            <div class="mun-header reveal">
+              <div class="kicker-with-icon section-kicker">
+                <svg class="icon-blue" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"></path>
+                  <path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"></path>
+                  <path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"></path>
+                  <circle cx="12" cy="12" r="10"></circle>
+                </svg>
+                <span>04 · MUN Chronicles</span>
+              </div>
+              <h2 class="section-title-lg text-gradient-silver">Diplomacy &amp; Discourse</h2>
+            </div>
+
+            <div class="mun-grid">
+              <div class="mun-roles">
+                <div class="mun-role-card glass-panel edge-glow-hover reveal">
+                  <div class="mun-role-top">
+                    <span class="mun-role-label">Role 01</span>
+                    <span class="dot-glow-lg" aria-hidden="true"></span>
+                  </div>
+                  <h3 class="mun-conference">GISMUN 6.0</h3>
+                  <p class="mun-role-title">Vice Chairperson</p>
+                  <p class="mun-committee">United Nations Human Rights Council (UNHRC)</p>
+                </div>
+
+                <div class="mun-role-card glass-panel edge-glow-hover reveal reveal-delay-80">
+                  <div class="mun-role-top">
+                    <span class="mun-role-label">Role 02</span>
+                    <span class="dot-glow-lg" aria-hidden="true"></span>
+                  </div>
+                  <h3 class="mun-conference">DRAVEN MUN, Rishihood University</h3>
+                  <p class="mun-role-title">Secretary-General</p>
+                  <p class="mun-committee">Executive Secretariat</p>
+                </div>
+
+                <div class="mun-role-card glass-panel edge-glow-hover reveal reveal-delay-160">
+                  <div class="mun-role-top">
+                    <span class="mun-role-label">Role 03</span>
+                    <span class="dot-glow-lg" aria-hidden="true"></span>
+                  </div>
+                  <h3 class="mun-conference">DRAVEN MUN, Rishihood University</h3>
+                  <p class="mun-role-title">Vice Chairperson</p>
+                  <p class="mun-committee">United Nations Human Rights Council (UNHRC)</p>
+                </div>
+              </div>
+
+              <div class="mun-speaking glass-panel edge-glow-hover reveal reveal-delay-140">
+                <div class="mun-speaking-top">
+                  <div class="mun-mic-group">
+                    <span class="icon-box">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m12 8-9.04 9.06a2.82 2.82 0 1 0 3.98 3.98L16 12"></path>
+                        <circle cx="17" cy="7" r="5"></circle>
+                      </svg>
+                    </span>
+                    <span class="mun-role-label">Public Speaking &amp; Debating</span>
+                  </div>
+
+                  <div class="wave-bars" aria-hidden="true">
+                    <span class="wave-bar" style="height: 11px; animation-duration: 1.4s; animation-delay: 0s"></span>
+                    <span class="wave-bar" style="height: 19.8px; animation-duration: 1.65s; animation-delay: 0.12s"></span>
+                    <span class="wave-bar" style="height: 14.3px; animation-duration: 1.9s; animation-delay: 0.24s"></span>
+                    <span class="wave-bar" style="height: 22px; animation-duration: 1.4s; animation-delay: 0.36s"></span>
+                    <span class="wave-bar" style="height: 15.4px; animation-duration: 1.65s; animation-delay: 0.48s"></span>
+                    <span class="wave-bar" style="height: 9.9px; animation-duration: 1.9s; animation-delay: 0.6s"></span>
+                    <span class="wave-bar" style="height: 17.6px; animation-duration: 1.4s; animation-delay: 0.72s"></span>
+                  </div>
+                </div>
+
+                <h3 class="mun-speaking-heading text-gradient-blue">
+                  THE ART OF SPEAKING. THE POWER OF IDEAS.
+                </h3>
+
+                <p class="mun-speaking-body">
+                  Beyond technology, I am drawn to diplomacy, international relations, and the art
+                  of persuasion. Debating and public speaking allow me to explore perspectives,
+                  articulate ideas, negotiate viewpoints, and communicate with confidence. Through
+                  MUN, I have had opportunities to facilitate discussions and lead committee
+                  proceedings.
+                </p>
+
+                <div class="mun-traits">
+                  <span class="trait-pill glass-pill">Public Speaking</span>
+                  <span class="trait-pill glass-pill">Debating</span>
+                  <span class="trait-pill glass-pill">Negotiation</span>
+                  <span class="trait-pill glass-pill">Critical Thinking</span>
+                  <span class="trait-pill glass-pill">Diplomatic Communication</span>
+                  <span class="trait-pill glass-pill">Committee Management</span>
+                  <span class="trait-pill glass-pill">Leadership</span>
+                  <span class="trait-pill glass-pill">Articulation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- F. ACHIEVEMENTS & CERTIFICATIONS -->
+        <section id="achievements" class="section section-standard">
+          <div class="container">
+            <div class="section-header-center-sm reveal">
+              <p class="section-kicker kicker-gap">05 · Achievements &amp; Certifications</p>
+              <h2 class="section-title-lg text-gradient-silver">Milestones &amp; Credentials</h2>
+            </div>
+
+            <div class="achievements-grid">
+              <div class="achievement-card is-highlight glass-panel edge-glow-hover reveal">
+                <div>
+                  <div class="ach-top">
+                    <span class="icon-box-sm">
+                      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path>
+                        <circle cx="12" cy="8" r="6"></circle>
+                      </svg>
+                    </span>
+                    <span class="ach-type">Recognition</span>
+                  </div>
+                  <h3 class="ach-title">National AI Olympiad</h3>
+                  <p class="ach-subtitle">AIR 99</p>
+                </div>
+                <p class="ach-issuer">Accenture</p>
+              </div>
+
+              <div class="achievement-card is-highlight glass-panel edge-glow-hover reveal reveal-delay-60">
+                <div>
+                  <div class="ach-top">
+                    <span class="icon-box-sm">
+                      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path>
+                        <circle cx="12" cy="8" r="6"></circle>
+                      </svg>
+                    </span>
+                    <span class="ach-type">Finalist</span>
+                  </div>
+                  <h3 class="ach-title">NEC Finalist</h3>
+                  <p class="ach-subtitle">National Entrepreneurship Challenge</p>
+                </div>
+                <p class="ach-issuer">E-Cell IIT Bombay</p>
+              </div>
+
+              <div class="achievement-card glass-panel edge-glow-hover reveal reveal-delay-120">
+                <div>
+                  <div class="ach-top">
+                    <span class="icon-box-sm">
+                      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                      </svg>
+                    </span>
+                    <span class="ach-type">Certification</span>
+                  </div>
+                  <h3 class="ach-title">LinkedIn 101: Professional Networking Skills</h3>
+                  <p class="ach-subtitle">Certification</p>
+                </div>
+                <p class="ach-issuer">Social House Learning</p>
+              </div>
+
+              <div class="achievement-card glass-panel edge-glow-hover reveal reveal-delay-180">
+                <div>
+                  <div class="ach-top">
+                    <span class="icon-box-sm">
+                      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                      </svg>
+                    </span>
+                    <span class="ach-type">Workshop</span>
+                  </div>
+                  <h3 class="ach-title">PR &amp; Marketing Workshop</h3>
+                  <p class="ach-subtitle">Workshop</p>
+                </div>
+                <p class="ach-issuer">Social House Learning</p>
+              </div>
+
+              <div class="achievement-card glass-panel edge-glow-hover reveal reveal-delay-240">
+                <div>
+                  <div class="ach-top">
+                    <span class="icon-box-sm">
+                      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                      </svg>
+                    </span>
+                    <span class="ach-type">Workshop</span>
+                  </div>
+                  <h3 class="ach-title">Content Creation &amp; IT Workshop</h3>
+                  <p class="ach-subtitle">Workshop</p>
+                </div>
+                <p class="ach-issuer">Social House Learning</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- G. SKILLS & INTERESTS (Interactive Constellation) -->
+        <section id="skills" class="section section-standard">
+          <div class="container">
+            <div class="skills-header reveal">
+              <div class="kicker-with-icon section-kicker">
+                <svg class="icon-blue" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path>
+                  <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path>
+                  <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path>
+                </svg>
+                <span>06 · Skills Constellation</span>
+              </div>
+              <h2 class="section-title-lg text-gradient-silver">Capabilities &amp; Interests</h2>
+              <p class="skills-intro">
+                Select any cluster to illuminate its corresponding node group inside the 3D
+                constellation.
+              </p>
+            </div>
+
+            <div class="skills-filters" role="group" aria-label="Filter skill clusters">
+              <button type="button" class="filter-btn is-active" data-cluster="all">All Clusters</button>
+              <button type="button" class="filter-btn" data-cluster="programming">Programming</button>
+              <button type="button" class="filter-btn" data-cluster="data-analysis">Data Analysis</button>
+              <button type="button" class="filter-btn" data-cluster="visualisation">Visualisation &amp; Reporting</button>
+              <button type="button" class="filter-btn" data-cluster="tools">Tools</button>
+              <button type="button" class="filter-btn" data-cluster="core-strengths">Core Strengths</button>
+            </div>
+
+            <div class="skills-grid">
+              <div class="skill-card glass-panel edge-glow-hover reveal" data-cluster-card="programming">
+                <div class="skill-card-head">
+                  <span class="cluster-dot" style="background-color: #76C7FF; box-shadow: 0 0 12px #76C7FF"></span>
+                  <h3 class="skill-card-title">Programming</h3>
+                </div>
+                <p class="skill-card-desc">Core languages for analysis and problem-solving.</p>
+                <div class="skill-tags">
+                  <span class="skill-tag">Python</span>
+                  <span class="skill-tag">SQL</span>
+                </div>
+              </div>
+
+              <div class="skill-card glass-panel edge-glow-hover reveal reveal-delay-60" data-cluster-card="data-analysis">
+                <div class="skill-card-head">
+                  <span class="cluster-dot" style="background-color: #2979FF; box-shadow: 0 0 12px #2979FF"></span>
+                  <h3 class="skill-card-title">Data Analysis</h3>
+                </div>
+                <p class="skill-card-desc">Working from raw data toward structured insights.</p>
+                <div class="skill-tags">
+                  <span class="skill-tag">Data Collection</span>
+                  <span class="skill-tag">Data Cleaning &amp; Preprocessing</span>
+                  <span class="skill-tag">Data Validation</span>
+                  <span class="skill-tag">Data Quality Checks</span>
+                  <span class="skill-tag">Exploratory Data Analysis</span>
+                  <span class="skill-tag">Pattern &amp; Trend Analysis</span>
+                </div>
+              </div>
+
+              <div class="skill-card glass-panel edge-glow-hover reveal reveal-delay-120" data-cluster-card="visualisation">
+                <div class="skill-card-head">
+                  <span class="cluster-dot" style="background-color: #76C7FF; box-shadow: 0 0 12px #76C7FF"></span>
+                  <h3 class="skill-card-title">Visualisation &amp; Reporting</h3>
+                </div>
+                <p class="skill-card-desc">Turning analytical findings into clear communication.</p>
+                <div class="skill-tags">
+                  <span class="skill-tag">Power BI</span>
+                  <span class="skill-tag">Reports &amp; Dashboards</span>
+                  <span class="skill-tag">Technical Documentation</span>
+                </div>
+              </div>
+
+              <div class="skill-card glass-panel edge-glow-hover reveal reveal-delay-180" data-cluster-card="tools">
+                <div class="skill-card-head">
+                  <span class="cluster-dot" style="background-color: #76C7FF; box-shadow: 0 0 12px #76C7FF"></span>
+                  <h3 class="skill-card-title">Tools</h3>
+                </div>
+                <p class="skill-card-desc">Everyday workflow, versioning, and productivity environment.</p>
+                <div class="skill-tags">
+                  <span class="skill-tag">Git</span>
+                  <span class="skill-tag">GitHub</span>
+                  <span class="skill-tag">Terminal</span>
+                  <span class="skill-tag">Microsoft Excel</span>
+                  <span class="skill-tag">Microsoft Office</span>
+                </div>
+              </div>
+
+              <div class="skill-card glass-panel edge-glow-hover reveal reveal-delay-240" data-cluster-card="core-strengths">
+                <div class="skill-card-head">
+                  <span class="cluster-dot" style="background-color: #2979FF; box-shadow: 0 0 12px #2979FF"></span>
+                  <h3 class="skill-card-title">Core Strengths</h3>
+                </div>
+                <p class="skill-card-desc">Human, strategic, and leadership capabilities.</p>
+                <div class="skill-tags">
+                  <span class="skill-tag">Problem Solving</span>
+                  <span class="skill-tag">Product Thinking</span>
+                  <span class="skill-tag">Public Speaking</span>
+                  <span class="skill-tag">Debating</span>
+                  <span class="skill-tag">Leadership</span>
+                  <span class="skill-tag">Communication</span>
+                  <span class="skill-tag">Event Coordination</span>
+                  <span class="skill-tag">Strategic Thinking</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- H. CONTACT — LET'S CONNECT -->
+        <section id="contact" class="section section-contact">
+          <div class="contact-center">
+            <div class="contact-card glass-panel edge-glow-hover reveal">
+              <div class="contact-badge glass-pill">
+                <svg class="icon-blue" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
+                  <path d="M20 3v4"></path>
+                  <path d="M22 5h-4"></path>
+                  <path d="M4 17v2"></path>
+                  <path d="M5 18H3"></path>
+                </svg>
+                <span class="contact-badge-text">07 · Let's Connect</span>
+              </div>
+
+              <h2 class="contact-heading text-gradient-silver">
+                HAVE AN IDEA? LET'S BUILD SOMETHING.
+              </h2>
+
+              <p class="contact-body">
+                I am always open to exploring interesting ideas, collaborating on meaningful
+                projects, and connecting with people who enjoy building things that matter.
+              </p>
+
+              <div class="contact-grid">
+                <a href="mailto:official.chahat21@gmail.com" class="contact-link-card glass-panel-subtle edge-glow-hover">
+                  <div class="contact-link-top">
+                    <span class="contact-icon-box">
+                      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                      </svg>
+                    </span>
+                    <svg class="contact-ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 3h6v6"></path>
+                      <path d="M10 14 21 3"></path>
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="contact-link-label">Email</p>
+                    <p class="contact-link-value">official.chahat21@gmail.com</p>
+                  </div>
+                  <div class="email-actions">
+                    <span class="send-mail-label">Send Mail</span>
+                    <button
+                      type="button"
+                      id="copy-email-btn"
+                      class="copy-email-btn"
+                      data-email="official.chahat21@gmail.com"
+                    >
+                      <svg class="icon-copy" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                      </svg>
+                      <svg class="icon-check" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5"></path>
+                      </svg>
+                      <span id="copy-email-label">Copy</span>
+                    </button>
+                  </div>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/chahatdahiya21"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-link-card glass-panel-subtle edge-glow-hover"
+                >
+                  <div class="contact-link-top">
+                    <span class="contact-icon-box">
+                      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                        <rect width="4" height="12" x="2" y="9"></rect>
+                        <circle cx="4" cy="4" r="2"></circle>
+                      </svg>
+                    </span>
+                    <svg class="contact-ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 3h6v6"></path>
+                      <path d="M10 14 21 3"></path>
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="contact-link-label">LinkedIn</p>
+                    <p class="contact-link-value">linkedin.com/in/chahatdahiya21</p>
+                  </div>
+                </a>
+
+                <a
+                  href="https://github.com/ChahatDahiya"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-link-card glass-panel-subtle edge-glow-hover"
+                >
+                  <div class="contact-link-top">
+                    <span class="contact-icon-box">
+                      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                        <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                      </svg>
+                    </span>
+                    <svg class="contact-ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 3h6v6"></path>
+                      <path d="M10 14 21 3"></path>
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="contact-link-label">GitHub</p>
+                    <p class="contact-link-value">github.com/ChahatDahiya</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <footer class="site-footer">
+            <p class="footer-credit">Designed &amp; Built by Chahat.</p>
+            <p class="footer-pillars">Technologist · Builder · Thinker · Speaker</p>
+          </footer>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/three.min.js"></script>
+    <script src="js/scene.js"></script>
+    <script src="js/script.js"></script>
   </body>
 </html>

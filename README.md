@@ -1,46 +1,36 @@
-# CHAHAT — Interactive 3D Portfolio
+# CHAHAT — Interactive 3D Portfolio (HTML, CSS & Vanilla JS)
 
-An immersive, continuous 3D personal portfolio built with React, Vite, Three.js, React Three Fiber, Drei, GSAP + ScrollTrigger, Framer Motion, and Tailwind CSS.
+An immersive, continuous 3D personal portfolio built with plain **HTML**, **CSS**, and **vanilla JavaScript** (plus standalone local [Three.js](https://threejs.org/) `r169` for the WebGL universe background). No React, Vite, Tailwind, Node.js, or build step is required.
 
-## Quick Start
+## How to Run
 
-```bash
-npm install
-npm run dev
-```
-
-Build for production:
+Simply double-click [`index.html`](index.html) to open it directly in any modern browser — or serve it with any static web server:
 
 ```bash
-npm run build
-npm run preview
+# Optional local server (Python)
+python -m http.server 8000
 ```
 
-## Customising Your Content
+Then visit `http://localhost:8000/`.
 
-All personal content, projects, experience highlights, MUN roles, achievements, skills, and placeholder contact links are stored in one editable file:
+## Project Structure
 
-- [`src/data/portfolio.js`](src/data/portfolio.js)
+- [`index.html`](index.html) — Semantic markup for all 8 sections, navigation, loader, inline SVG icons, and 3D fallback.
+- [`styles.css`](styles.css) — Complete standalone CSS (glass panels, gradients, responsive layout, scrollbar, keyframes, reduced-motion rules).
+- [`js/scene.js`](js/scene.js) — Vanilla Three.js 3D universe:
+  - **Home** — Floating geometric energy structure with illuminated edges & gyroscopic rings
+  - **About** — Neural network constellation, wireframe globe, code slabs & sound waves alongside Chahat's portrait
+  - **Projects** — Interactive **Nudge AI** Opportunity Graph (with projected clickable labels) & **MargSync** miniature 3D city transit grid
+  - **Experience** — Floating diagonal 3D timeline spine
+  - **MUN Chronicles** — Diplomatic 3D globe, UN-style conference ring & illuminated podium microphone
+  - **Achievements** — Floating glass credential monoliths
+  - **Skills** — Interactive 3D skill constellation synced with category filters
+  - **Contact** — Concentric glowing blue portal
+  - Signature electric-blue branching lightning transitions on section boundaries
+- [`js/script.js`](js/script.js) — Vanilla JS for the Blue Sun loader, smooth scroll navigation, active-section pill & progress bar, mobile drawer, project focus sync, skill cluster filtering, email copy button, and scroll reveals.
+- [`js/three.min.js`](js/three.min.js) — Bundled standalone Three.js `r169` (MIT) so the site works offline and directly via `file://`.
+- [`images/chahat-portrait.jpg`](images/chahat-portrait.jpg) — Portrait photo shown in the **About** section.
 
-Replace the placeholder Email, LinkedIn, and GitHub links in the `CONTACT` object whenever ready, and add project repository/live URLs or confirmed technologies inside `PROJECTS`.
+## Customising Content
 
-## Replacing Your Photo
-
-The optimised portrait used in the **About** section lives at:
-
-- `public/images/chahat-portrait.jpg`
-
-(Generated from the original photo kept in the workspace folder.)
-
-## 3D Journey Overview
-
-- **Home** — Floating geometric energy structure with illuminated edges & gyroscopic rings
-- **About** — Neural network constellation, wireframe globe, code slabs & sound waves alongside Chahat's portrait
-- **Projects** — Interactive **Nudge AI** Opportunity Graph & **MargSync** miniature 3D city transit grid
-- **Experience** — Floating diagonal 3D timeline spine
-- **MUN Chronicles** — Diplomatic 3D globe, UN-style conference ring & illuminated podium microphone
-- **Achievements** — Floating glass credential monoliths
-- **Skills** — Interactive 3D skill constellation synced with category filters
-- **Contact** — Concentric glowing blue portal
-
-Signature thin electric-blue branching lightning arcs trigger briefly when crossing section transitions. Respects `prefers-reduced-motion` and provides a graceful WebGL fallback.
+Edit text, links, projects, experience, MUN roles, achievements, and skills directly in [`index.html`](index.html). To replace the portrait photo, overwrite `images/chahat-portrait.jpg`.
